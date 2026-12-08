@@ -1,6 +1,7 @@
 <div id="ssp">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="sspgoo" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 19 -8"/></filter></defs></svg>
-<div class="p-top"><span class="p-mark">shaper.</span><span class="p-sub">Windows</span><span class="p-pills"><a class="p-pill p-pill-buy" data-track="topbar" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">$30</a></span></div>
+<header class="p-top"><a class="p-mark" href="/shaper" aria-label="Sound Shaper">shaper.</a><nav class="p-nav" aria-label="Sound Shaper pages"><a href="/shaper">Sound Shaper</a><a href="/footsteps">Footsteps</a><a href="/music">Music</a><a href="/windows" aria-current="page">Windows</a><a href="#faq">FAQ</a></nav><span class="p-pills"><a class="p-pill p-pill-buy" data-track="topbar" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT"><span class="p-hl">Get Sound Shaper &middot; </span><span class="p-hs">Get it &middot; </span>$30</a></span></header>
+<div class="p-wrap">
 
 <section class="p-hero">
 <div class="p-hero-copy">
@@ -46,7 +47,7 @@
 </div>
 </section>
 
-<section class="p-sec">
+<section class="p-sec" id="faq">
 <div class="p-eye">Questions</div>
 <h2>Before you buy.</h2>
 <details open><summary>I already bought it on my Mac. Do I pay again?</summary><p>No. Your license key works on Windows too, on 2 computers in total. The Windows installer is in your downloads: open the link in your Polar order email, or go to <a href="https://polar.sh/flexion-consulting-llc/portal">your Polar customer portal</a> and sign in with the email you bought with.</p></details>
@@ -57,10 +58,11 @@
 
 <section class="p-sec p-close">
 <div class="p-eye">Get it</div>
-<h2>Hear the scene, not the stock sound.</h2>
+<h2>Get the sound you hear in your head.</h2>
 <a class="p-btn p-solid p-wide" data-track="close-30" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">Get Sound Shaper &middot; $30</a>
-<p class="p-legal">DaVinci Resolve is a trademark of Blackmagic Design. Windows is a trademark of Microsoft. Sound Shaper is not affiliated with Blackmagic Design or Microsoft.</p>
 </section>
+</div>
+<footer class="p-foot"><div class="p-fcols"><div><a class="p-mark" href="/shaper" aria-label="Sound Shaper">shaper.</a><p>Sound design inside DaVinci Resolve Studio, on Mac and Windows. Version 1.1.</p></div><div><b>Product</b><a href="/shaper">Sound Shaper</a><a href="/footsteps">Footsteps</a><a href="/music">Music</a><a href="/windows">Windows</a></div><div><b>Help</b><a href="mailto:brian@flexionconsulting.com">Email support</a><a href="/windows">Windows install notes</a><a href="#faq">FAQ</a><span class="p-fl">14-day refund</span></div></div><div class="p-fbot"><span>&copy; 2026 Flexion Consulting LLC &middot; <a href="/">Made by Flexion Consulting</a></span><span>DaVinci Resolve is a trademark of Blackmagic Design. Windows is a trademark of Microsoft. Sound Shaper is not affiliated with Blackmagic Design or Microsoft.</span></div></footer>
 </div>
 
 <style>
@@ -136,11 +138,38 @@
 @media (max-width:1000px){#ssp .p-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){#ssp{padding:0 16px 24px;border-radius:16px}#ssp .p-top{margin:0 -16px;padding-left:16px;padding-right:16px}#ssp .p-hero{grid-template-columns:1fr;grid-template-areas:"copy" "vid" "buy";padding-top:30px;gap:22px}#ssp .p-lead{font-size:17px}#ssp .p-sec{margin-top:40px;padding-top:36px}#ssp .p-note{grid-template-columns:1fr}}
 @media (max-width:520px){#ssp .p-steps{grid-template-columns:1fr}#ssp .p-sub{display:none}#ssp .p-sound{bottom:10px;height:38px;padding:0 14px;font-size:13px}}
+/* ---- product-site shell: full-bleed page, own header and footer (Squarespace header/footer hidden on this page) ---- */
+html:has(#ssp),body:has(#ssp){background:#0b0b0c!important}
+body:has(#ssp) #header,body:has(#ssp) #footer-sections,body:has(#ssp) .header-announcement-bar-wrapper{display:none!important}
+#page .page-section:has(#ssp){padding:0!important;min-height:0!important;background:#0b0b0c!important}
+#page .page-section:has(#ssp) .section-background,#page .page-section:has(#ssp) .section-border{display:none!important}
+#page .page-section:has(#ssp) .content-wrapper{padding:0!important;max-width:none!important}
+#page .page-section:has(#ssp) .fluid-engine{display:block!important}
+#ssp{max-width:none!important;border-radius:0!important;padding:0!important;overflow:clip!important}
+#ssp .p-wrap{max-width:1120px;margin:0 auto;padding:0 28px 8px}
+#ssp .p-top{position:sticky;top:0;z-index:40;margin:0;gap:28px;padding:14px max(28px,calc((100% - 1064px) / 2));background:rgba(11,11,12,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+#ssp a.p-mark{color:var(--tx);text-decoration:none}
+#ssp .p-nav{display:flex;gap:24px}
+#ssp .p-nav a{font:500 14px var(--sans);color:var(--t2);text-decoration:none}
+#ssp .p-nav a:hover,#ssp .p-nav a[aria-current]{color:var(--tx)}
+#ssp .p-top .p-pill-buy{font:600 13px/1 var(--sans);letter-spacing:0;background:var(--tx);color:#0b0b0c;border:1px solid var(--tx);border-radius:999px;padding:9px 15px}
+#ssp .p-top .p-pill-buy:hover{opacity:.88}
+#ssp .p-hs{display:none}
+#ssp #faq{scroll-margin-top:84px}
+#ssp .p-foot{margin-top:64px;padding:48px max(28px,calc((100% - 1064px) / 2)) 32px;border-top:1px solid var(--ln);background:#08080a}
+#ssp .p-fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+#ssp .p-foot p{color:var(--t2);font-size:14px;line-height:1.55;margin:12px 0 0;max-width:24em}
+#ssp .p-foot b{display:block;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
+#ssp .p-fcols a:not(.p-mark),#ssp .p-fl{display:block;color:var(--t2);font-size:14px;text-decoration:none;margin-bottom:9px}
+#ssp .p-fcols a:not(.p-mark):hover{color:var(--tx)}
+#ssp .p-fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--ln);font:11px/1.6 var(--mono);color:var(--t3)}
+#ssp .p-fbot a{color:var(--t2)}
+@media (max-width:860px){#ssp{padding:0;border-radius:0}#ssp .p-wrap{padding:0 16px 8px}#ssp .p-top{margin:0;gap:12px;padding:12px 16px}#ssp .p-nav,#ssp .p-hl{display:none}#ssp .p-hs{display:inline}#ssp .p-foot{margin-top:48px;padding:36px 16px 120px}#ssp .p-fcols{grid-template-columns:1fr 1fr;gap:24px}#ssp .p-fcols>div:first-child{grid-column:1/-1}}
 </style>
 
 <script>
 (function(){var R=document.getElementById('ssp');if(!R||R.dataset.on)return;R.dataset.on=1;
-var FB=R.closest('.fe-block');if(FB)FB.style.setProperty('grid-column','2 / -2','important');
+var FB=R.closest('.fe-block');if(FB)FB.style.setProperty('grid-column','1 / -1','important');
 /* the old waitlist form block stays on the page (its submissions are kept) but is hidden */
 var tries=0;(function hide(){var f=document.querySelector('.sqs-block-form');if(f){var h=f.closest('.fe-block')||f;h.style.display='none';var sec=f.closest('section');if(sec&&!sec.contains(R))sec.style.display='none';return}if(++tries<40)setTimeout(hide,150)})();
 var v=document.getElementById('sspvid'),VS=v.getAttribute('data-src'),snd=document.getElementById('sspsound');
