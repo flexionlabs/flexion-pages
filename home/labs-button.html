@@ -1,11 +1,13 @@
-<div id="flabtn"><a class="flb" href="/labs?utm_source=site&amp;utm_medium=home&amp;utm_campaign=labs"><canvas aria-hidden="true"></canvas><span class="flb-in"><b>flexionlabs</b><span class="flb-sep"></span><span class="flb-tx">Free tools for DaVinci Resolve</span><span class="flb-ar">→</span></span></a></div>
+<div id="flabtn"><a class="flb" href="/labs?utm_source=site&amp;utm_medium=home&amp;utm_campaign=labs"><span class="flb-g" aria-hidden="true"></span><span class="flb-in"><b>flexionlabs</b><span class="flb-sep"></span><span class="flb-tx">Free tools for DaVinci Resolve</span><span class="flb-ar">→</span></span></a></div>
 <style>
 #flabtn{display:flex;justify-content:center;padding:6px 0}
 #flabtn .flb{--a:0deg;position:relative;display:inline-flex;border-radius:999px;padding:1.5px;text-decoration:none!important;background:conic-gradient(from var(--a),rgba(255,255,255,.12) 0deg,rgba(255,255,255,.12) 220deg,#d9c38a 290deg,#fff 320deg,rgba(255,255,255,.12) 360deg);animation:flbspin 4s linear infinite;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
 #flabtn .flb:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 6px rgba(217,195,138,.08)}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes flbspin{to{--a:360deg}}
-#flabtn canvas{position:absolute;inset:1.5px;width:calc(100% - 3px);height:calc(100% - 3px);border-radius:999px;pointer-events:none;z-index:1}
+#flabtn .flb-g{position:absolute;inset:1.5px;border-radius:999px;pointer-events:none;z-index:3;opacity:.55;mix-blend-mode:screen;background-image:radial-gradient(circle,rgba(242,240,236,.55) .6px,transparent 1.2px),radial-gradient(circle,rgba(217,195,138,.7) .7px,transparent 1.3px),radial-gradient(circle,rgba(242,240,236,.35) .5px,transparent 1px);background-size:23px 11px,37px 17px,13px 7px;background-position:0 2px,5px 9px,3px 4px;animation:flbsand 9s linear infinite}
+#flabtn .flb:hover .flb-g{animation-duration:3s;opacity:.8}
+@keyframes flbsand{to{background-position:230px 2px,-185px 9px,130px 4px}}
 #flabtn .flb-in{position:relative;display:inline-flex;align-items:center;gap:12px;padding:13px 22px 13px 24px;border-radius:999px;background:rgba(12,12,12,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f2f0ec;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
 #flabtn .flb-in>*{position:relative;z-index:2}
 #flabtn b{font-weight:800;letter-spacing:-.02em;font-size:16px}
@@ -14,18 +16,5 @@
 #flabtn .flb-ar{display:inline-block;transition:transform .25s;color:#d9c38a}
 #flabtn .flb:hover .flb-ar{transform:translateX(4px)}
 @media (max-width:520px){#flabtn .flb-in{gap:9px;padding:12px 16px 12px 18px;font-size:13px}#flabtn b{font-size:14px}}
-@media (prefers-reduced-motion:reduce){#flabtn .flb{animation:none}}
+@media (prefers-reduced-motion:reduce){#flabtn .flb,#flabtn .flb-g{animation:none}}
 </style>
-<script>
-(function(){var W=document.getElementById('flabtn');if(!W||W.dataset.on)return;W.dataset.on=1;
-var a=W.querySelector('a'),cv=W.querySelector('canvas'),c=cv.getContext('2d'),N=70,G=[],hov=0,vis=false,on=false,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-for(var i=0;i<N;i++)G.push({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0016,p:Math.random()*6.3});
-/* a few grains of sand drifting through the button; they speed up on hover */
-function draw(t){var d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}c.clearRect(0,0,w,h);
- for(var i=0;i<N;i++){var g=G[i];g.x+=g.v*(1+hov*4);if(g.x>1)g.x-=1;var y=g.y+Math.sin(t/900+g.p)*.06,al=.10+.22*(.5+.5*Math.sin(t/500+g.p*3));c.fillStyle=i%6?'rgba(242,240,236,'+al+')':'rgba(217,195,138,'+(al+.15)+')';c.fillRect(g.x*w,y*h,d*1.2,d*1.2)}}
-function loop(t){if(!vis){on=false;return}draw(t);requestAnimationFrame(loop)}
-if(!still)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!on){on=true;requestAnimationFrame(loop)}}).observe(cv);
-a.addEventListener('mouseenter',function(){hov=1});a.addEventListener('mouseleave',function(){hov=0});
-a.addEventListener('click',function(){try{window.posthog&&posthog.capture('home_labs_click',{page:location.pathname})}catch(e){}});
-})();
-</script>
