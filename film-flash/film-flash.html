@@ -34,15 +34,23 @@
 <p class="f-tip">Change Random Seed on each cut so no two flashes look the same. Peak Exposure between 1.5 and 2.5 stays subtle; 4 and up is close to a white flash. It's made for Rec.709 timelines. On Studio, the zip also has the original FilmFlash.dctl with a few more controls.</p>
 </section>
 
-<section class="f-sec f-ss">
-<div>
-<h2>Also from flexionlabs: Sound Shaper</h2>
-<p>A plugin for DaVinci Resolve Studio that shapes the audio you already have. Pick a clip, drag one pad, and it sounds close or far, bright or muffled. Footsteps and songs that end on your cut are one click each.</p>
-<p class="f-small">$30 one-time. Mac and Windows, 2 computers, free updates, 14-day refund.</p>
-</div>
-<div class="f-ssbtns">
+<section class="f-sec f-ss" id="ffss">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ffgoo" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 19 -8"/></filter></defs></svg>
+<div class="ss-copy">
+<p class="ss-from">Also from flexionlabs</p>
+<a class="ss-mark" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=film-flash&amp;utm_content=logo" data-ff="see_shaper">shaper.</a>
+<h2>Shape how a clip sounds with one drag.</h2>
+<p>Sound Shaper is my plugin for DaVinci Resolve Studio. Drag the bead on the sand: up for far away, down for up close, left for muffled, right for crisp. Footsteps and songs that end on your cut are one click each.</p>
+<div class="ss-btns">
 <a class="f-btn" data-track="ff-30" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">Get Sound Shaper, $30</a>
 <a class="f-btn f-line" data-ff="see_shaper" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=film-flash&amp;utm_content=see">Watch the demo</a>
+</div>
+<p class="f-small">One-time. Mac and Windows, 2 computers, free updates, 14-day refund.</p>
+</div>
+<div class="ss-pad">
+<canvas id="ffpad" aria-label="Try the sand pad: drag the bead. Up is far away, down is up close, left is muffled, right is crisp."></canvas>
+<span class="ss-ax ss-t">Far away</span><span class="ss-ax ss-b">Up close</span><span class="ss-ax ss-l">Muffled</span><span class="ss-ax ss-r">Crisp</span>
+<span class="ss-hint" id="ffhint">Drag me</span>
 </div>
 </section>
 
@@ -82,9 +90,21 @@
 #ssp .f-steps li{padding-left:6px}
 #ssp .f-steps li::marker{color:var(--t3)}
 #ssp .f-tip{margin-top:22px;font-size:15px}
-#ssp .f-ss{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:end}
-#ssp .f-ss p{margin-bottom:12px}
-#ssp .f-ssbtns{display:grid;gap:10px}
+#ssp .f-ss{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;background:#141416;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:32px;margin-top:64px;border-top:1px solid rgba(255,255,255,.1)}
+#ssp .ss-from{font-size:14px;color:var(--t3);margin-bottom:6px}
+#ssp .ss-mark{display:inline-block;font:900 34px/1 "Arial Black",var(--sans);letter-spacing:-.05em;color:var(--tx)!important;text-decoration:none!important;filter:url(#ffgoo);margin-bottom:18px}
+#ssp .f-ss h2{font-size:26px;margin-bottom:12px}
+#ssp .f-ss .ss-copy>p:not(.ss-from){margin-bottom:12px}
+#ssp .ss-btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
+#ssp .ss-pad{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);touch-action:pan-y;cursor:grab}
+#ssp .ss-pad:active{cursor:grabbing}
+#ssp .ss-pad canvas{display:block;width:100%;height:100%}
+#ssp .ss-ax{position:absolute;font:600 11px/1 var(--sans);letter-spacing:.02em;color:#ddd;background:rgba(0,0,0,.78);padding:5px 8px;border-radius:999px;pointer-events:none}
+#ssp .ss-t{top:10px;left:50%;transform:translateX(-50%)}#ssp .ss-b{bottom:10px;left:50%;transform:translateX(-50%)}
+#ssp .ss-l{left:10px;top:50%;transform:translateY(-50%)}#ssp .ss-r{right:10px;top:50%;transform:translateY(-50%)}
+#ssp .ss-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,28px);font:12px/1 var(--sans);color:#ddd;background:rgba(0,0,0,.78);padding:5px 9px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+#ssp .ss-hint.off{opacity:0}
+@media (min-width:1000px){#ssp .f-ss{margin-left:-90px;margin-right:-90px;padding:40px}}
 #ssp .f-foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--ln);font-size:13px;color:var(--t3)}
 #ssp [hidden]{display:none!important}
 html:has(#ssp.ff),body:has(#ssp.ff){background:#0f0f0f!important}
@@ -92,7 +112,7 @@ body:has(#ssp.ff) #header,body:has(#ssp.ff) #footer-sections,body:has(#ssp.ff) .
 .page-section:has(#ssp.ff){background:#0f0f0f!important}
 .page-section:has(#ssp.ff) .content-wrapper{padding-top:0!important;padding-bottom:0!important}
 .page-section:has(#ssp.ff) .section-background{display:none!important}
-@media (max-width:700px){#ssp{font-size:16px}#ssp .f-in{padding:0 20px}#ssp .f-hero{padding:36px 0 26px}#ssp .f-lead{font-size:17px}#ssp .f-video{border-radius:8px}#ssp .f-get .f-dl{width:100%}#ssp .f-row .f-btn{flex:1 1 140px;white-space:nowrap;padding:12px 14px}#ssp .f-ss{grid-template-columns:1fr}#ssp .f-ssbtns .f-btn{width:100%}#ssp .f-sec{margin-top:48px;padding-top:32px}}
+@media (max-width:700px){#ssp{font-size:16px}#ssp .f-in{padding:0 20px}#ssp .f-hero{padding:36px 0 26px}#ssp .f-lead{font-size:17px}#ssp .f-video{border-radius:8px}#ssp .f-get .f-dl{width:100%}#ssp .f-row .f-btn{flex:1 1 140px;white-space:nowrap;padding:12px 14px}#ssp .f-ss{grid-template-columns:1fr;padding:18px 18px 22px;gap:22px}#ssp .ss-pad{order:-1}#ssp .ss-btns .f-btn{flex:1 1 100%}#ssp .f-sec{margin-top:48px;padding-top:32px}}
 </style>
 <script>
 (function(){var R=document.getElementById('ssp');if(!R||R.dataset.on)return;R.dataset.on=1;
@@ -115,6 +135,25 @@ if(touch){document.getElementById('ffphone').hidden=false;dl.className='f-btn f-
  var c=document.getElementById('ffcopy');c.onclick=function(){ph('film_flash_send',{method:'copy'});
   (navigator.clipboard?navigator.clipboard.writeText(sendUrl):Promise.reject()).then(function(){c.textContent='Copied'},function(){prompt('Copy this link:',sendUrl)})};
 }
+/* sand pad: the same Chladni sand as the plugin, fewer grains */
+(function(){var cv=document.getElementById('ffpad');if(!cv)return;var c=cv.getContext('2d'),N=matchMedia('(max-width:700px)').matches?3200:5200,G=new Float32Array(N*2),i;for(i=0;i<N*2;i++)G[i]=Math.random();
+var px=.35,py=.25,tx=px,ty=py,user=false,vis=false,on=false,t0=performance.now(),hint=document.getElementById('ffhint'),moved=false,P=Math.PI;
+function ch(x,y,n,m){return Math.cos(n*P*x)*Math.cos(m*P*y)-Math.cos(m*P*x)*Math.cos(n*P*y)}
+function step(){var n=1.6+(px+1)*1.6,m=n+1.4+(py+1)*1.3,h=.004;for(var k=0;k<N;k++){var x=G[k*2],y=G[k*2+1],f=ch(x,y,n,m),gx=(Math.abs(ch(x+h,y,n,m))-Math.abs(ch(x-h,y,n,m)))/(2*h),gy=(Math.abs(ch(x,y+h,n,m))-Math.abs(ch(x,y-h,n,m)))/(2*h),g=Math.hypot(gx,gy)+1e-6,lo=k%5<2,j=lo?.006:.0042*(1.9+Math.min(1,Math.abs(f)*1.6)),p=lo?0:.0055*Math.min(1,Math.abs(f)*3);x+=-gx/g*p+(Math.random()-.5)*j;y+=-gy/g*p+(Math.random()-.5)*j;if(x<0||x>1||y<0||y>1){x=Math.random();y=Math.random()}G[k*2]=x;G[k*2+1]=y}}
+function size(){var d=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.round(r.width*d);if(cv.width!==w){cv.width=w;cv.height=w}return d}
+function draw(){var d=size(),w=cv.width,h=cv.height,k;c.clearRect(0,0,w,h);c.lineWidth=1;for(k=1;k<16;k++){c.strokeStyle=k===8?'rgba(255,255,255,.3)':k%4===0?'rgba(255,255,255,.17)':'rgba(255,255,255,.07)';var x=Math.round(k*w/16)+.5,y=Math.round(k*h/16)+.5;c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+var s=Math.max(1,1.3*d);c.fillStyle='rgba(255,255,255,.9)';for(k=0;k<N;k++)if(k%5>=2)c.fillRect(G[k*2]*w,G[k*2+1]*h,s,s);c.fillStyle='rgba(255,255,255,.55)';for(k=0;k<N;k++)if(k%5<2)c.fillRect(G[k*2]*w,G[k*2+1]*h,s,s);
+var bx=(px+1)/2*w,by=(1-(py+1)/2)*h,r=9*d;c.fillStyle='#000';c.beginPath();c.arc(bx,by,r+5*d,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=d;c.beginPath();c.arc(bx,by,r+5*d,0,7);c.stroke();var gr=c.createRadialGradient(bx-r*.35,by-r*.4,r*.1,bx,by,r);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#cfcfcf');gr.addColorStop(.8,'#5a5a5a');gr.addColorStop(1,'#1a1a1a');c.fillStyle=gr;c.beginPath();c.arc(bx,by,r,0,7);c.fill();
+if(hint){hint.style.left=(px+1)/2*100+'%';hint.style.top=(1-(py+1)/2)*100+'%'}}
+function loop(t){if(!vis){on=false;return}if(!user){var a=(t-t0)/1000;tx=Math.sin(a*.23)*.62;ty=Math.sin(a*.17+1.3)*.55}px+=(tx-px)*.06;py+=(ty-py)*.06;step();draw();requestAnimationFrame(loop)}
+function go(){if(!on&&vis){on=true;requestAnimationFrame(loop)}}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;go()}).observe(cv);
+function pos(e){var r=cv.getBoundingClientRect();tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1));ty=Math.max(-1,Math.min(1,1-((e.clientY-r.top)/r.height)*2))}
+var pad=cv.parentNode,down=false;
+pad.addEventListener('pointerdown',function(e){down=true;user=true;pad.setPointerCapture(e.pointerId);pos(e);if(hint)hint.classList.add('off');if(!moved){moved=true;ph('film_flash_sandpad')}});
+pad.addEventListener('pointermove',function(e){if(down)pos(e)});
+pad.addEventListener('pointerup',function(){down=false});pad.addEventListener('pointercancel',function(){down=false});
+})();
 R.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
  var f=a.getAttribute('data-ff');if(f)ph('film_flash_'+f,{touch:touch});
  if(a.href.indexOf('buy.polar.sh')>-1){var rid=sessionStorage.getItem('ssrid');if(!rid){rid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);sessionStorage.setItem('ssrid',rid)}
