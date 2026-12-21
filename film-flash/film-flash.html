@@ -233,7 +233,7 @@ var FB=R.closest('.fe-block');if(FB)FB.style.setProperty('grid-column','1 / -1',
 for(var A=R.parentElement;A&&A!==document.documentElement;A=A.parentElement){if(A.matches('.page-section,body,#siteWrapper,.content-wrapper'))A.style.setProperty('background','#0f0f0f','important')}document.documentElement.style.setProperty('background','#0f0f0f','important');
 var q=new URLSearchParams(location.search);
 /* A/B tests (2026-12-21), sticky per browser and shared by /film-flash and /anamorphic: phones get the inline email form (a) or a "Get it now" bottom sheet (b); computers get today's page (a) or the Sound Shaper popup after Download (b). ?fl_pt=a|b or ?fl_ot=a|b forces an arm for previews. Computer arms also go in the visit ID (~oa/~ob), so a Polar order carries them. */
-var OFFER_LIVE=false;/* the computer offer test: set true once the Worker's POLAR_DISCOUNT_TOKEN is in and the owner says go */
+var OFFER_LIVE=true;/* the computer offer test: set true once the Worker's POLAR_DISCOUNT_TOKEN is in and the owner says go */
 var TP={};(function(){var t=matchMedia('(hover:none) and (pointer:coarse)').matches;if(!t&&!OFFER_LIVE)return;var k=t?'fl_pt':'fl_ot',n=t?'freebie_phone_test':'freebie_offer_test',a=q.get(k);
  try{if(a!=='a'&&a!=='b')a=localStorage.getItem(k);if(a!=='a'&&a!=='b')a=Math.random()<.5?'a':'b';localStorage.setItem(k,a)}catch(e){if(a!=='a'&&a!=='b')a='a'}
  TP[n]=a;var tries=0;(function reg(){var P=window.posthog;if(P&&P.__loaded&&P.register){try{P.register(TP)}catch(e){}}else if(tries++<40)setTimeout(reg,250)})();
