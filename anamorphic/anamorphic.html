@@ -27,6 +27,16 @@
 <a class="f-btn f-dl" id="ffdl" data-ff="download" href="https://flexionlabs.github.io/flexion-pages/anamorphic/AnamorphicLens.zip" download>Download Anamorphic Lens</a>
 <p class="f-small">Free. Works in free DaVinci Resolve and Studio, on Mac and Windows.</p>
 <p class="f-follow">I post free tools like this on Instagram first. <a id="fffollow" data-ff="follow" href="https://www.instagram.com/bmtog/" target="_blank" rel="noopener">Follow @bmtog</a></p>
+<div class="f-next" id="ffnext" hidden>
+<video id="ffnextv" data-src="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.mp4" poster="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.jpg" muted loop playsinline preload="none" aria-label="Sound Shaper in DaVinci Resolve: dragging the bead on the sand pad changes how the clip sounds"></video>
+<div class="f-next-txt">
+<p class="f-next-k">One more thing</p>
+<h3>Now make the sound match the picture.</h3>
+<p>Sound Shaper is my plugin that shapes the audio already on your timeline. Drag one dot and a clip sounds far away, up close, muffled or crisp, right inside DaVinci Resolve Studio.</p>
+<a class="f-btn" data-ff="see_shaper_after" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=after">Watch the 1-minute demo</a>
+<p class="f-small">$30 one time · Mac &amp; Windows · 14-day refund</p>
+</div>
+</div>
 </section>
 
 <section class="f-sec">
@@ -101,6 +111,14 @@
 #ssp .f-phone{width:100%;padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid var(--ln)}
 #ssp .f-phone p{font-size:16px;margin-bottom:12px}
 #ssp .f-row{display:flex;flex-wrap:wrap;gap:8px}
+#ssp .f-next{width:100%;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:18px;border:1px solid #2a2a2a;border-radius:12px;background:#151515}
+#ssp .f-next[hidden]{display:none}
+#ssp .f-next video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#000}
+#ssp .f-next-k{font-size:13px;color:#d9c38a;margin-bottom:6px}
+#ssp .f-next h3{font:650 21px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 8px;color:var(--tx)}
+#ssp .f-next-txt>p{font-size:15px}
+#ssp .f-next .f-btn{margin:16px 0 8px}
+@media (max-width:700px){#ssp .f-next{grid-template-columns:1fr;padding:14px;gap:16px}#ssp .f-next .f-btn{width:100%}}
 #ssp .f-sec{margin-top:64px;padding-top:40px;border-top:1px solid var(--ln)}
 #ssp .f-steps{margin:0;padding:0 0 0 22px;display:grid;gap:12px;color:var(--t2)}
 #ssp .f-steps li{padding-left:6px}
@@ -165,6 +183,11 @@ st.addEventListener('pointermove',function(e){if(down||(e.pointerType==='mouse'&
 st.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')user=true});
 W.querySelectorAll('.ba-picks button').forEach(function(b){b.onclick=function(){load(b.getAttribute('data-n'));ph('anamorphic_shot',{n:b.getAttribute('data-n')})}});
 load(1)})();
+/* after a download or send: show the Sound Shaper card under the buttons */
+(function(){var nx=document.getElementById('ffnext');if(!nx)return;var shown=false;
+function show(how){if(shown)return;shown=true;setTimeout(function(){nx.hidden=false;var v=document.getElementById('ffnextv');if(v&&!v.src){v.src=v.getAttribute('data-src');var p=v.play();if(p&&p.catch)p.catch(function(){})}ph('anamorphic_after_shown',{after:how,touch:touch})},700)}
+['ffdl','ffshare','ffmail','ffcopy'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){show(id==='ffdl'?'download':'send')})});
+})();
 /* sand pad: the same Chladni sand as the plugin, fewer grains */
 (function(){var cv=document.getElementById('ffpad');if(!cv)return;var c=cv.getContext('2d'),N=matchMedia('(max-width:700px)').matches?3200:5200,G=new Float32Array(N*2),i;for(i=0;i<N*2;i++)G[i]=Math.random();
 var px=.35,py=.25,tx=px,ty=py,user=false,vis=false,on=false,t0=performance.now(),hint=document.getElementById('ffhint'),moved=false,P=Math.PI;
