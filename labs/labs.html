@@ -4,8 +4,15 @@
 
 <section class="lb-hero">
 <div class="lb-sand" id="lbsand"><canvas id="lbword" aria-hidden="true"></canvas><h1>flexionlabs</h1></div>
-<p class="f-lead">Tools for DaVinci Resolve editors. Free looks and transitions, and Sound Shaper, my plugin for audio.</p>
+<p class="f-lead">Looks, transitions and Sound Shaper, my plugin for audio.</p>
 </section>
+
+<form class="lb-em" id="lbemail" data-screen="labs" novalidate>
+<p class="lb-em-lead">Free tools for Resolve editors. New ones drop every month.</p>
+<div class="lb-em-row"><input class="lb-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your email"><button class="lb-btn" type="submit">Get them first</button></div>
+<p class="lb-err" hidden></p>
+</form>
+<p class="lb-ok" id="lbemailok" hidden>You're on the list.</p>
 
 <section class="lb-grid">
 <a class="lb-card lb-feat" href="/shaper?utm_source=site&amp;utm_medium=labs&amp;utm_campaign=labs&amp;utm_content=card" data-lb="shaper">
@@ -57,6 +64,19 @@
 #ssp .lb-sand canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ssp .lb-sand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 #ssp .f-lead{font-size:19px;line-height:1.55;max-width:560px;margin-top:18px}
+/* email capture (2026-12-21 build) */
+#ssp .lb-em{margin:0 0 32px;padding:20px;border:1px solid #2a2a2a;border-radius:12px;background:#151515;display:grid;gap:12px}
+#ssp .lb-em-lead{margin:0;font-size:17px;color:#f2f0ec}
+#ssp .lb-em-row{display:flex;flex-wrap:wrap;gap:10px}
+#ssp .lb-email{flex:1 1 240px;min-height:48px;padding:12px 14px;border-radius:8px;border:1px solid #444;background:#0f0f0f;color:#f2f0ec;font:16px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-appearance:none;outline:none}
+#ssp .lb-email:focus{border-color:#f2f0ec}
+#ssp .lb-email.bad{border-color:#d66}
+#ssp .lb-btn{min-height:48px;padding:12px 22px;border-radius:8px;border:1px solid #f2f0ec;background:#f2f0ec;color:#0f0f0f;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;-webkit-appearance:none}
+#ssp .lb-btn[disabled]{opacity:.6;cursor:default}
+#ssp .lb-err{margin:0;font-size:14px;color:#e88}
+#ssp .lb-ok{margin:0 0 32px;padding:20px;border:1px solid #2a2a2a;border-radius:12px;background:#151515;font-size:16px;color:#f2f0ec}
+#ssp .lb-em[hidden],#ssp .lb-ok[hidden],#ssp .lb-err[hidden]{display:none}
+@media (max-width:700px){#ssp .lb-em{padding:16px}#ssp .lb-btn{width:100%}}
 #ssp .lb-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 #ssp .lb-card{display:flex;flex-direction:column;text-decoration:none!important;color:var(--tx)!important;border-radius:12px;overflow:hidden;background:#151515;border:1px solid #222;transition:border-color .25s,transform .25s}
 #ssp .lb-card:hover{border-color:#444;transform:translateY(-2px)}
@@ -94,6 +114,17 @@ for(var A=R.parentElement;A&&A!==document.documentElement;A=A.parentElement){if(
 var q=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function ph(ev,p){try{p=p||{};p.page=location.pathname;p.src=q.get('utm_source')||'';window.posthog&&posthog.capture(ev,p)}catch(e){}}
 ph('labs_view');
+/* Email capture: "Get them first" (no plugin, no Resolve question) */
+(function(){var f=document.getElementById('lbemail');if(!f)return;var inp=f.querySelector('.lb-email'),err=f.querySelector('.lb-err'),btn=f.querySelector('.lb-btn'),DEVICE=matchMedia('(hover:none) and (pointer:coarse)').matches?'phone':'computer';
+inp.addEventListener('input',function(){inp.classList.remove('bad')});
+f.addEventListener('submit',function(e){e.preventDefault();var a=inp.value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)){inp.classList.add('bad');err.textContent='Check that email address.';err.hidden=false;return}err.hidden=true;
+ var P=window.posthog;if(!(P&&P.__loaded&&P.capture)){err.textContent="That didn't go through. Try again in a moment.";err.hidden=false;return}
+ btn.disabled=true;var props={email:a,labs_screen:'labs',labs_device:DEVICE},once={labs_first_plugin:'labs',labs_signup_at:new Date().toISOString()};
+ try{if(P.get_property&&P.get_property('$user_state')==='identified'){P.setPersonProperties(props,once)}else{P.identify('sl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),props,once)}
+  P.capture('labs_email_captured',{email:a,plugin:'labs',plugin_name:'',resolve:null,screen:'labs',device:DEVICE,page:location.pathname,src:q.get('utm_source')||''})}catch(x){}
+ try{localStorage.setItem('fl_le','1');var r=sessionStorage.getItem('ssrid');if(r&&!/~l1(~|$)/.test(r))sessionStorage.setItem('ssrid',r+'~l1')}catch(x){}
+ f.hidden=true;document.getElementById('lbemailok').hidden=false})})();
 function whenSeen(el,fn){new IntersectionObserver(function(e){fn(e[0].isIntersecting)},{rootMargin:'80px'}).observe(el)}
 
 /* wordmark made of sand: grains settle into the letters, the pointer scatters them */

@@ -10,13 +10,19 @@
 <div class="f-video"><video id="ffvid" src="https://flexionlabs.github.io/flexion-pages/film-flash/flash-demo.mp4" poster="https://flexionlabs.github.io/flexion-pages/film-flash/flash-demo.jpg" autoplay muted loop playsinline preload="auto"></video></div>
 
 <section class="f-get">
-<div class="f-phone" id="ffphone" hidden>
-<p>You're on your phone. Film Flash installs on the computer you edit on, so send yourself the link.</p>
-<div class="f-row">
-<button class="f-btn" id="ffshare" type="button" hidden>Send to my computer</button>
-<a class="f-btn" id="ffmail" href="#">Email me the link</a>
-<button class="f-btn f-line" id="ffcopy" type="button">Copy link</button>
-</div>
+<form class="f-em f-em-phone" id="ffemail" data-screen="phone" hidden novalidate>
+<p class="f-em-lead">Film Flash runs in DaVinci Resolve on your computer. Drop your email and I'll send the download there.</p>
+<input class="f-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" inputmode="email" aria-label="Your email">
+<p class="f-q">Which Resolve do you use?</p>
+<div class="f-chips" role="radiogroup" aria-label="Which Resolve do you use?"><button type="button" class="f-chip" data-r="free" role="radio" aria-checked="false">Free</button><button type="button" class="f-chip" data-r="studio" role="radio" aria-checked="false">Studio</button></div>
+<button class="f-btn f-dl" type="submit">Email it to my computer</button>
+<p class="f-err" hidden></p>
+<p class="f-small">One email with the file, then new free tools when they drop. Unsubscribe anytime.</p>
+</form>
+<div class="f-sent" id="ffsent" hidden>
+<p class="f-sent-h">Sent. Check your inbox on your computer.</p>
+<p>While it's on its way, here's the plugin I built for sound:</p>
+<div class="f-demo"><video id="ffdemo" data-src="https://video.squarespace-cdn.com/content/v1/64c950409a7ee966ff04c45f/8b9ed902-2781-49ac-926a-7ece9d4411ad/playlist.m3u8" poster="https://video.squarespace-cdn.com/content/v1/64c950409a7ee966ff04c45f/8b9ed902-2781-49ac-926a-7ece9d4411ad/thumbnail" muted loop playsinline preload="none" aria-label="Sound Shaper demo inside DaVinci Resolve, 1:13"></video><button class="f-tap" id="ffdemotap" type="button">Tap for sound</button></div>
 </div>
 <a class="f-btn f-dl" id="ffdl" data-ff="download" href="https://flexionlabs.github.io/flexion-pages/film-flash/FilmFlash.zip" download>Download Film Flash</a>
 <p class="f-small">Free. Works in free DaVinci Resolve and Studio, on Mac and Windows.</p>
@@ -26,14 +32,29 @@
 <p class="f-pro-ok" id="ffprook" hidden>Noted, thanks. Follow <a href="https://www.instagram.com/bmtog/" target="_blank" rel="noopener">@bmtog</a> to hear when it's out.</p>
 </div>
 <p class="f-follow">I post free tools like this on Instagram first. <a id="fffollow" data-ff="follow" href="https://www.instagram.com/bmtog/" target="_blank" rel="noopener">Follow @bmtog</a></p>
-<div class="f-next" id="ffnext" hidden>
-<video id="ffnextv" data-src="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.mp4" poster="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.jpg" muted loop playsinline preload="none" aria-label="Sound Shaper in DaVinci Resolve: dragging the bead on the sand pad changes how the clip sounds"></video>
-<div class="f-next-txt">
-<p class="f-next-k">One more thing</p>
-<h3>Now make the sound match the picture.</h3>
-<p>Sound Shaper is my plugin that shapes the audio already on your timeline. Drag one dot and a clip sounds far away, up close, muffled or crisp, right inside DaVinci Resolve Studio.</p>
-<a class="f-btn" data-ff="see_shaper_after" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=film-flash&amp;utm_content=after">Watch the 1-minute demo</a>
-<p class="f-small">$30 one time · Mac &amp; Windows · 14-day refund</p>
+<div class="f-after" id="ffnext" hidden>
+<p class="f-after-h">Downloading Film Flash.</p>
+<ol class="f-steps f-after-steps">
+<li>Unzip and open the .drfx, then click Install in Resolve.</li>
+<li>Restart Resolve. It's under flexionlabs on the Edit page.</li>
+</ol>
+<form class="f-em f-em-after" id="ffemail2" data-screen="after" novalidate>
+<p class="f-em-lead"><b>Want the next free tool before it hits Instagram?</b></p>
+<div class="f-em-row"><input class="f-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your email">
+<div class="f-chips" role="radiogroup" aria-label="Which Resolve do you use?"><button type="button" class="f-chip" data-r="free" role="radio" aria-checked="false">Free</button><button type="button" class="f-chip" data-r="studio" role="radio" aria-checked="false">Studio</button></div>
+<button class="f-btn" type="submit">Send it to me first</button></div>
+<p class="f-err" hidden></p>
+</form>
+<p class="f-ok" id="ffemail2ok" hidden>You're on the list.</p>
+<div class="f-shape">
+<!-- 15s before/after clip slot: set CLIP below to Brian's render (sound flat, then shaped). Until then it shows the silent sand-pad clip. -->
+<div class="f-demo f-demo-wide"><video id="ffnextv" data-src="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.mp4" poster="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.jpg" muted loop playsinline preload="none" aria-label="Sound Shaper in DaVinci Resolve: the same shot with flat sound, then shaped"></video><button class="f-tap" id="ffnexttap" type="button" hidden>Tap for sound</button></div>
+<div class="f-shape-txt">
+<h3>The flash fixes the cut. Sound sells it.</h3>
+<p>Sound Shaper makes any sound match the shot, right inside Resolve Studio.</p>
+<a class="f-btn" data-track="ff-after-30" data-ff="buy_after" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">Get Sound Shaper, $30</a>
+<p class="f-small">One-time · Mac &amp; Windows · 14-day refund</p>
+</div>
 </div>
 </div>
 </section>
@@ -106,14 +127,37 @@
 #ssp .f-phone{width:100%;padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid var(--ln)}
 #ssp .f-phone p{font-size:16px;margin-bottom:12px}
 #ssp .f-row{display:flex;flex-wrap:wrap;gap:8px}
-#ssp .f-next{width:100%;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:18px;border:1px solid #2a2a2a;border-radius:12px;background:#151515}
-#ssp .f-next[hidden]{display:none}
-#ssp .f-next video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#000}
-#ssp .f-next-k{font-size:13px;color:#d9c38a;margin-bottom:6px}
-#ssp .f-next h3{font:650 21px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 8px;color:var(--tx)}
-#ssp .f-next-txt>p{font-size:15px}
-#ssp .f-next .f-btn{margin:16px 0 8px}
-@media (max-width:700px){#ssp .f-next{grid-template-columns:1fr;padding:14px;gap:16px}#ssp .f-next .f-btn{width:100%}}
+/* email capture (2026-12-21 build) */
+#ssp .f-em{width:100%;display:grid;gap:12px;justify-items:start}
+#ssp .f-em-lead{font-size:17px;color:var(--tx)}
+#ssp .f-email{width:100%;max-width:420px;min-height:48px;padding:12px 14px;border-radius:8px;border:1px solid #444;background:#161616;color:var(--tx);font:16px/1.2 var(--sans);-webkit-appearance:none;outline:none}
+#ssp .f-email:focus{border-color:var(--tx)}
+#ssp .f-email.bad{border-color:#d66}
+#ssp .f-q{font-size:15px;margin-top:2px}
+#ssp .f-chips{display:flex;gap:8px}
+#ssp .f-chip{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid #444;background:transparent;color:var(--tx);font:600 15px/1 var(--sans);cursor:pointer;-webkit-appearance:none}
+#ssp .f-chip[aria-checked="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+#ssp .f-chips.bad .f-chip{border-color:#d66}
+#ssp .f-err{font-size:14px;color:#e88}
+#ssp .f-em button[disabled]{opacity:.6;cursor:default}
+#ssp .f-sent{width:100%;display:grid;gap:10px}
+#ssp .f-sent-h{font:650 21px/1.3 var(--sans);color:var(--tx)}
+#ssp .f-demo{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:4px}
+#ssp .f-demo video{display:block;width:100%;height:100%;object-fit:cover}
+#ssp .f-tap{position:absolute;right:10px;bottom:10px;padding:8px 12px;border-radius:999px;border:0;background:rgba(0,0,0,.78);color:#fff;font:600 13px/1 var(--sans);cursor:pointer}
+#ssp .f-after{width:100%;margin-top:14px;padding:20px;border:1px solid #2a2a2a;border-radius:12px;background:#151515;display:grid;gap:16px}
+#ssp .f-after-h{font:650 20px/1.3 var(--sans);color:var(--tx)}
+#ssp .f-after-steps{font-size:16px}
+#ssp .f-em-after{padding-top:16px;border-top:1px solid #2a2a2a}
+#ssp .f-em-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%}
+#ssp .f-em-row .f-email{flex:1 1 220px;max-width:none;width:auto}
+#ssp .f-ok{font-size:16px;color:var(--tx);padding-top:16px;border-top:1px solid #2a2a2a}
+#ssp .f-shape{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;padding-top:18px;border-top:1px solid #2a2a2a}
+#ssp .f-demo-wide{aspect-ratio:3/2;margin:0}
+#ssp .f-shape h3{font:650 21px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 8px;color:var(--tx)}
+#ssp .f-shape-txt>p{font-size:15px}
+#ssp .f-shape .f-btn{margin:16px 0 8px}
+@media (max-width:700px){#ssp .f-after{padding:14px}#ssp .f-shape{grid-template-columns:1fr;gap:16px}#ssp .f-shape .f-btn,#ssp .f-em .f-btn,#ssp .f-email{width:100%}#ssp .f-chips{width:100%}#ssp .f-chip{flex:1}}
 #ssp .f-sec{margin-top:64px;padding-top:40px;border-top:1px solid var(--ln)}
 #ssp .f-steps{margin:0;padding:0 0 0 22px;display:grid;gap:12px;color:var(--t2)}
 #ssp .f-steps li{padding-left:6px}
@@ -157,23 +201,44 @@ b.onclick=function(){ph('pro_pack_interest',{touch:touch});try{localStorage.setI
 })();
 ph('film_flash_view');
 var v=document.getElementById('ffvid');if(v){v.muted=true;var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});}
+var PLUGIN='film-flash',PNAME='Film Flash',PRE='film_flash';
 var PAGE='https://www.flexionconsulting.com/film-flash';
 var sendUrl=PAGE+'?utm_source='+encodeURIComponent(q.get('utm_source')||'site')+'&utm_medium=sendlink&utm_campaign=film-flash';
-var touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+var CLIP='';/* Brian's 15 s before/after render (mp4 URL with sound). Empty = silent sand-pad clip, no sound button. */
+var touch=matchMedia('(hover:none) and (pointer:coarse)').matches,DEVICE=touch?'phone':'computer';
 var dl=document.getElementById('ffdl');
-if(touch){document.getElementById('ffphone').hidden=false;dl.className='f-btn f-line f-dl';dl.textContent='Download anyway';
- var sh=document.getElementById('ffshare');
- if(navigator.share){sh.hidden=false;sh.onclick=function(){ph('film_flash_send',{method:'share'});navigator.share({title:'Film Flash for DaVinci Resolve',url:sendUrl}).catch(function(){})}}
- var m=document.getElementById('ffmail');
- m.href='mailto:?subject='+encodeURIComponent('Film Flash for DaVinci Resolve')+'&body='+encodeURIComponent('Download Film Flash on your computer: '+sendUrl);
- m.onclick=function(){ph('film_flash_send',{method:'email'})};
- var c=document.getElementById('ffcopy');c.onclick=function(){ph('film_flash_send',{method:'copy'});
-  (navigator.clipboard?navigator.clipboard.writeText(sendUrl):Promise.reject()).then(function(){c.textContent='Copied'},function(){prompt('Copy this link:',sendUrl)})};
+function playV(v){if(!v)return;if(!v.src)v.src=v.getAttribute('data-src');var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function soundBtn(b,v){if(!b||!v)return;b.onclick=function(){v.muted=false;v.currentTime=0;playV(v);b.hidden=true}}
+/* Email capture: identify the visitor with the email (as /shaper's send-link does), tag the visit so a purchase carries it, fire labs_email_captured */
+function tagVisit(){try{localStorage.setItem('fl_le','1');var r=sessionStorage.getItem('ssrid');if(r&&!/~l1(~|$)/.test(r))sessionStorage.setItem('ssrid',r+'~l1')}catch(e){}}
+function capture(f,onDone,onFallback){var inp=f.querySelector('.f-email'),chips=f.querySelector('.f-chips'),err=f.querySelector('.f-err'),btn=f.querySelector('[type=submit]'),screen=f.getAttribute('data-screen'),res='';
+ if(chips)chips.addEventListener('click',function(e){var c=e.target.closest('.f-chip');if(!c)return;res=c.getAttribute('data-r');chips.classList.remove('bad');[].forEach.call(chips.children,function(x){x.setAttribute('aria-checked',x===c?'true':'false')})});
+ inp.addEventListener('input',function(){inp.classList.remove('bad')});
+ f.addEventListener('submit',function(e){e.preventDefault();var a=inp.value.trim().toLowerCase(),msg='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)){inp.classList.add('bad');msg='Check that email address.'}
+  else if(chips&&!res){chips.classList.add('bad');msg='Pick Free or Studio.'}
+  if(msg){err.textContent=msg;err.hidden=false;return}err.hidden=true;
+  var P=window.posthog;
+  if(!(P&&P.__loaded&&P.capture)){if(onFallback)return onFallback(a);err.textContent="That didn't go through. Try again in a moment.";err.hidden=false;return}
+  btn.disabled=true;
+  var props={email:a,labs_plugin:PLUGIN,labs_plugin_name:PNAME,labs_screen:screen,labs_device:DEVICE};if(res)props.labs_resolve=res;
+  try{if(P.get_property&&P.get_property('$user_state')==='identified'){P.setPersonProperties(props,{labs_first_plugin:PLUGIN,labs_signup_at:new Date().toISOString()})}else{P.identify('sl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),props,{labs_first_plugin:PLUGIN,labs_signup_at:new Date().toISOString()})}
+   P.capture('labs_email_captured',{email:a,plugin:PLUGIN,plugin_name:PNAME,resolve:res||null,screen:screen,device:DEVICE,page:location.pathname,src:q.get('utm_source')||''})}catch(x){}
+  tagVisit();onDone(a)})}
+/* Phones: no zip. The email form replaces Download. */
+if(touch){dl.hidden=true;var fe=document.getElementById('ffemail');fe.hidden=false;
+ capture(fe,function(){fe.hidden=true;var s=document.getElementById('ffsent'),v=document.getElementById('ffdemo');s.hidden=false;playV(v);soundBtn(document.getElementById('ffdemotap'),v)},
+  function(){/* PostHog blocked: fall back to the visitor's own mail app, as before */ph(PRE+'_send',{method:'email'});location.href='mailto:?subject='+encodeURIComponent(PNAME+' for DaVinci Resolve')+'&body='+encodeURIComponent('Download '+PNAME+' on your computer: '+sendUrl)});
 }
-/* after a download or send: show the Sound Shaper card under the buttons */
-(function(){var nx=document.getElementById('ffnext');if(!nx)return;var shown=false;
-function show(how){if(shown)return;shown=true;setTimeout(function(){nx.hidden=false;var v=document.getElementById('ffnextv');if(v&&!v.src){v.src=v.getAttribute('data-src');var p=v.play();if(p&&p.catch)p.catch(function(){})}ph('film_flash_after_shown',{after:how,touch:touch})},700)}
-['ffdl','ffshare','ffmail','ffcopy'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){show(id==='ffdl'?'download':'send')})});
+/* Visits from the delivery email: count the open, join the visit to the person who signed up */
+if(q.get('utm_campaign')==='labs-email'){ph('labs_email_link_open',{plugin:PLUGIN,device:DEVICE,email_n:q.get('utm_content')||''});tagVisit();
+ var slq=q.get('sl');if(slq&&/^sl_[a-z0-9]{6,20}$/.test(slq)){var tries=0;(function link(){var P=window.posthog;if(P&&P.__loaded){try{if(P.get_distinct_id()!==slq)P.identify(slq)}catch(x){}}else if(tries++<40)setTimeout(link,250)})()}}
+/* Computers: after a download, show install steps, the next-tool signup and the Sound Shaper clip */
+(function(){var nx=document.getElementById('ffnext');if(!nx)return;var shown=false,v=document.getElementById('ffnextv');
+if(CLIP){v.setAttribute('data-src',CLIP);soundBtn(document.getElementById('ffnexttap'),v);document.getElementById('ffnexttap').hidden=false}
+var f2=document.getElementById('ffemail2');capture(f2,function(){f2.hidden=true;document.getElementById('ffemail2ok').hidden=false});
+function show(how){if(shown)return;shown=true;setTimeout(function(){nx.hidden=false;playV(v);ph(PRE+'_after_shown',{after:how,touch:touch})},700)}
+dl.addEventListener('click',function(){show('download')});
 })();
 /* sand pad: the same Chladni sand as the plugin, fewer grains */
 (function(){var cv=document.getElementById('ffpad');if(!cv)return;var c=cv.getContext('2d'),N=matchMedia('(max-width:700px)').matches?3200:5200,G=new Float32Array(N*2),i;for(i=0;i<N*2;i++)G[i]=Math.random();
