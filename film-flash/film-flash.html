@@ -19,6 +19,7 @@
 <p class="f-err" hidden></p>
 <p class="f-small">One email with the file, then new free tools when they drop. Unsubscribe anytime.</p>
 </form>
+<button class="f-btn f-dl" id="ffgetnow" type="button" hidden>Get it now</button>
 <div class="f-sent" id="ffsent" hidden>
 <p class="f-sent-h">Sent. Check your inbox on your computer.</p>
 <p>While it's on its way, here's the plugin I built for sound:</p>
@@ -89,6 +90,29 @@
 </div>
 </section>
 
+<!-- A/B tests (2026-12-21): phone bottom sheet (arm b) and computer offer popup (arm b) -->
+<div class="f-pop f-sheet" id="ffsheet" hidden><div class="f-pop-bg" data-close></div><div class="f-pop-card" role="dialog" aria-modal="true" aria-label="Get Film Flash"><button class="f-x" type="button" data-close aria-label="Close">&times;</button><div class="f-pop-body"></div></div></div>
+<div class="f-pop" id="ffoffer" hidden><div class="f-pop-bg" data-close></div><div class="f-pop-card f-offer" role="dialog" aria-modal="true" aria-labelledby="ffofferh">
+<button class="f-x" type="button" data-close aria-label="Close">&times;</button>
+<p class="ss-from">While it downloads</p>
+<p class="ss-mark">shaper.</p>
+<h3 id="ffofferh">Shape how a clip sounds with one drag.</h3>
+<div class="f-o-step" data-step="ask"><p class="f-q">Which Resolve do you use?</p>
+<div class="f-chips" role="radiogroup" aria-label="Which Resolve do you use?"><button type="button" class="f-chip" data-r="free" role="radio" aria-checked="false">Free</button><button type="button" class="f-chip" data-r="studio" role="radio" aria-checked="false">Studio</button></div></div>
+<div class="f-o-step" data-step="studio" hidden>
+<p class="f-o-deal" id="ffodeal">Getting your code&hellip;</p>
+<div class="f-demo"><video id="ffofferv" data-src="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.mp4" poster="https://flexionlabs.github.io/flexion-pages/shaper/shaper-shape.jpg" muted loop playsinline preload="none" aria-label="Sound Shaper in DaVinci Resolve: the same shot with flat sound, then shaped"></video><button class="f-tap" id="ffoffertap" type="button" hidden>Tap for sound</button></div>
+<a class="f-btn" id="ffobuy" data-track="offer-studio" data-ff="buy_offer" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT" hidden>Get Sound Shaper</a>
+<p class="f-small" id="ffocode"></p>
+<form class="f-em" id="ffoemail" data-screen="offer" novalidate hidden><div class="f-em-row"><input class="f-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your email"><button class="f-btn f-line" type="submit">Send me the code</button></div><p class="f-err" hidden></p></form>
+<p class="f-ok" id="ffoemailok" hidden>Sent. Check your inbox.</p>
+</div>
+<div class="f-o-step" data-step="free" hidden>
+<p class="f-o-deal">Sound Shaper needs Studio today. A version that works without it is coming. Want it first?</p>
+<form class="f-em" id="ffofree" data-screen="offer_free" novalidate><div class="f-em-row"><input class="f-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your email"><button class="f-btn" type="submit">Tell me first</button></div><p class="f-err" hidden></p></form>
+<p class="f-ok" id="ffofreeok" hidden>You're on the list.</p>
+</div>
+</div></div>
 <footer class="f-foot">Film Flash is free to use in personal and paid work. Please share this page rather than the file. Not affiliated with Blackmagic Design.</footer>
 </div>
 </div>
@@ -182,6 +206,25 @@ body:has(#ssp.ff) #header,body:has(#ssp.ff) #footer-sections,body:has(#ssp.ff) .
 .page-section:has(#ssp.ff){background:#0f0f0f!important}
 .page-section:has(#ssp.ff) .content-wrapper{padding-top:0!important;padding-bottom:0!important}
 .page-section:has(#ssp.ff) .section-background{display:none!important}
+/* A/B tests (2026-12-21): phone bottom sheet, computer offer popup */
+#ssp .f-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px}
+#ssp .f-pop[hidden]{display:none}
+#ssp .f-pop-bg{position:absolute;inset:0;background:rgba(0,0,0,.74)}
+#ssp .f-pop-card{position:relative;width:100%;max-width:540px;max-height:calc(100vh - 40px);overflow:auto;background:#141416;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px 28px 24px;box-shadow:0 24px 70px rgba(0,0,0,.6);display:grid;gap:14px;justify-items:start}
+#ssp .f-pop-body{width:100%;display:grid;gap:14px}
+#ssp .f-x{position:absolute;top:8px;right:8px;background:none;border:0;color:var(--t2);font:300 30px/1 var(--sans);padding:8px 12px;cursor:pointer}
+#ssp .f-x:hover{color:var(--tx)}
+#ssp .f-sheet{align-items:flex-end;padding:0}
+#ssp .f-sheet .f-pop-card{max-width:none;border-radius:18px 18px 0 0;border-bottom:0;padding:48px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;animation:ffsheet .22s ease-out}
+@keyframes ffsheet{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
+#ssp .f-offer .ss-mark{margin:0}
+#ssp .f-offer .ss-from{margin:0}
+#ssp .f-offer h3{font:650 24px/1.25 var(--sans);letter-spacing:-.015em;margin:0;color:var(--tx)}
+#ssp .f-o-step{width:100%;display:grid;gap:12px;justify-items:start}
+#ssp .f-o-step[hidden],#ssp #ffobuy[hidden],#ssp .f-em[hidden]{display:none}
+#ssp .f-o-deal{font-size:17px;color:var(--tx)}
+#ssp .f-offer .f-ok{border-top:0;padding-top:0}
+@media (max-width:700px){#ssp .f-pop-card .f-btn{width:100%}}
 @media (max-width:700px){#ssp{font-size:16px}#ssp .f-in{padding:0 20px}#ssp .f-hero{padding:36px 0 26px}#ssp .f-lead{font-size:17px}#ssp .f-video{border-radius:8px}#ssp .f-get .f-dl{width:100%}#ssp .f-row .f-btn{flex:1 1 140px;white-space:nowrap;padding:12px 14px}#ssp .f-ss{grid-template-columns:1fr;padding:18px 18px 22px;gap:22px}#ssp .ss-pad{order:-1}#ssp .ss-btns .f-btn{flex:1 1 100%}#ssp .f-sec{margin-top:48px;padding-top:32px}}
 </style>
 <script>
@@ -189,7 +232,14 @@ body:has(#ssp.ff) #header,body:has(#ssp.ff) #footer-sections,body:has(#ssp.ff) .
 var FB=R.closest('.fe-block');if(FB)FB.style.setProperty('grid-column','1 / -1','important');
 for(var A=R.parentElement;A&&A!==document.documentElement;A=A.parentElement){if(A.matches('.page-section,body,#siteWrapper,.content-wrapper'))A.style.setProperty('background','#0f0f0f','important')}document.documentElement.style.setProperty('background','#0f0f0f','important');
 var q=new URLSearchParams(location.search);
-function ph(ev,p){try{p=p||{};p.page=location.pathname;p.src=q.get('utm_source')||'';p.term=q.get('utm_term')||'';window.posthog&&posthog.capture(ev,p)}catch(e){}}
+/* A/B tests (2026-12-21), sticky per browser and shared by /film-flash and /anamorphic: phones get the inline email form (a) or a "Get it now" bottom sheet (b); computers get today's page (a) or the Sound Shaper popup after Download (b). ?fl_pt=a|b or ?fl_ot=a|b forces an arm for previews. Computer arms also go in the visit ID (~oa/~ob), so a Polar order carries them. */
+var OFFER_LIVE=false;/* the computer offer test: set true once the Worker's POLAR_DISCOUNT_TOKEN is in and the owner says go */
+var TP={};(function(){var t=matchMedia('(hover:none) and (pointer:coarse)').matches;if(!t&&!OFFER_LIVE)return;var k=t?'fl_pt':'fl_ot',n=t?'freebie_phone_test':'freebie_offer_test',a=q.get(k);
+ try{if(a!=='a'&&a!=='b')a=localStorage.getItem(k);if(a!=='a'&&a!=='b')a=Math.random()<.5?'a':'b';localStorage.setItem(k,a)}catch(e){if(a!=='a'&&a!=='b')a='a'}
+ TP[n]=a;var tries=0;(function reg(){var P=window.posthog;if(P&&P.__loaded&&P.register){try{P.register(TP)}catch(e){}}else if(tries++<40)setTimeout(reg,250)})();
+ if(!t)try{var r=sessionStorage.getItem('ssrid');if(!r){r='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}r=r.replace(/~o[ab](?=~|$)/g,'')+'~o'+a;sessionStorage.setItem('ssrid',r)}catch(e){}})();
+function ex(p){for(var k in TP)p[k]=TP[k];return p}
+function ph(ev,p){try{p=ex(p||{});p.page=location.pathname;p.src=q.get('utm_source')||'';p.term=q.get('utm_term')||'';window.posthog&&posthog.capture(ev,p)}catch(e){}}
 /* Sound Shaper button under Download (2026-12-21): checkout on computers, the /shaper demo on phones */
 (function(){var b=document.getElementById('ffunderbtn');if(b&&matchMedia('(hover:none) and (pointer:coarse)').matches){b.href=b.getAttribute('data-phone');b.setAttribute('data-ff','see_shaper_under')}})();
 ph('film_flash_view');
@@ -197,6 +247,7 @@ var v=document.getElementById('ffvid');if(v){v.muted=true;var pp=v.play();if(pp&
 var PLUGIN='film-flash',PNAME='Film Flash',PRE='film_flash';
 var PAGE='https://www.flexionconsulting.com/film-flash';
 var sendUrl=PAGE+'?utm_source='+encodeURIComponent(q.get('utm_source')||'site')+'&utm_medium=sendlink&utm_campaign=film-flash';
+var POLAR_LINK='https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT',OFFER_URL='https://sound-shaper-tracking.brian-bd2.workers.dev/labs-offer';
 var CLIP='';/* Brian's 15 s before/after render (mp4 URL with sound). Empty = silent sand-pad clip, no sound button. */
 var touch=matchMedia('(hover:none) and (pointer:coarse)').matches,DEVICE=touch?'phone':'computer';
 var dl=document.getElementById('ffdl');
@@ -216,13 +267,59 @@ function capture(f,onDone,onFallback){var inp=f.querySelector('.f-email'),chips=
   btn.disabled=true;
   var props={email:a,labs_plugin:PLUGIN,labs_plugin_name:PNAME,labs_screen:screen,labs_device:DEVICE};if(res)props.labs_resolve=res;
   try{if(P.get_property&&P.get_property('$user_state')==='identified'){P.setPersonProperties(props,{labs_first_plugin:PLUGIN,labs_signup_at:new Date().toISOString()})}else{P.identify('sl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),props,{labs_first_plugin:PLUGIN,labs_signup_at:new Date().toISOString()})}
-   P.capture('labs_email_captured',{email:a,plugin:PLUGIN,plugin_name:PNAME,resolve:res||null,screen:screen,device:DEVICE,page:location.pathname,src:q.get('utm_source')||''})}catch(x){}
+   P.capture('labs_email_captured',ex({email:a,plugin:PLUGIN,plugin_name:PNAME,resolve:res||null,screen:screen,device:DEVICE,page:location.pathname,src:q.get('utm_source')||''}))}catch(x){}
   tagVisit();onDone(a)})}
 /* Phones: no zip. The email form replaces Download. */
 if(touch){dl.hidden=true;var fe=document.getElementById('ffemail');fe.hidden=false;
  capture(fe,function(){fe.hidden=true;var s=document.getElementById('ffsent'),v=document.getElementById('ffdemo');s.hidden=false;playV(v);soundBtn(document.getElementById('ffdemotap'),v)},
   function(){/* PostHog blocked: fall back to the visitor's own mail app, as before */ph(PRE+'_send',{method:'email'});location.href='mailto:?subject='+encodeURIComponent(PNAME+' for DaVinci Resolve')+'&body='+encodeURIComponent('Download '+PNAME+' on your computer: '+sendUrl)});
 }
+/* Phone test, arm b: a "Get it now" button opens the same email form (and its sent state) in a bottom sheet */
+if(touch&&TP.freebie_phone_test==='b'){(function(){var fe=document.getElementById('ffemail'),sent=document.getElementById('ffsent'),gb=document.getElementById('ffgetnow'),sh=document.getElementById('ffsheet'),body=sh.querySelector('.f-pop-body');
+ body.appendChild(fe);body.appendChild(sent);gb.hidden=false;
+ function close(){sh.hidden=true;document.documentElement.style.overflow='';if(!sent.hidden){gb.parentNode.insertBefore(sent,gb);gb.hidden=true}}
+ gb.onclick=function(){sh.hidden=false;document.documentElement.style.overflow='hidden';ph('get_now_tap',{plugin:PLUGIN})};
+ [].forEach.call(sh.querySelectorAll('[data-close]'),function(x){x.onclick=close});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)close()});
+})()}
+/* Computer test, arm b: 2 s after Download, a Sound Shaper popup. Studio users get a real, per-person Polar code (15% off the $30 product, one use, ends 48 h after it's made), made by the tracking Worker. Free users can join the standalone list. Shown once per browser. */
+if(!touch&&TP.freebie_offer_test==='b'){(function(){var pop=document.getElementById('ffoffer');if(!pop)return;var LS='fl_offer',seen=false;
+ try{seen=!!localStorage.getItem('fl_offer_seen')}catch(e){}
+ var steps={};[].forEach.call(pop.querySelectorAll('.f-o-step'),function(s){steps[s.getAttribute('data-step')]=s});
+ function step(n){for(var k in steps)steps[k].hidden=k!==n}
+ function close(){pop.hidden=true;document.documentElement.style.overflow='';var v=document.getElementById('ffofferv');if(v)v.pause();ph('offer_close',{plugin:PLUGIN})}
+ [].forEach.call(pop.querySelectorAll('[data-close]'),function(x){x.onclick=close});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close()});
+ function open(){if(seen)return;seen=true;try{localStorage.setItem('fl_offer_seen','1')}catch(e){}pop.hidden=false;document.documentElement.style.overflow='hidden';ph('offer_shown',{plugin:PLUGIN})}
+ dl.addEventListener('click',function(){setTimeout(open,2000)});
+ var vid=null;try{vid=localStorage.getItem('fl_vid');if(!vid){vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('fl_vid',vid)}}catch(e){vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+ var deal=document.getElementById('ffodeal'),buy=document.getElementById('ffobuy'),codeP=document.getElementById('ffocode'),of=document.getElementById('ffoemail'),offer=null;
+ function plain(){/* no code (failed, used up or ended): the plain $30 button, no offer claim */deal.textContent='Sound Shaper makes any sound match the shot, right inside Resolve Studio.';buy.textContent='Get Sound Shaper, $30';buy.href=POLAR_LINK;buy.setAttribute('data-track','offer-studio-30');buy.hidden=false;codeP.textContent='One-time payment. Mac and Windows, 2 computers, free updates, 14-day refund.';of.hidden=true}
+ function show(o){offer=o;var end=new Date(o.ends_at);
+  deal.textContent='One-time offer for downloaders: Sound Shaper for $25.50 (15% off), good for 48 hours.';
+  buy.textContent='Get Sound Shaper for $25.50';buy.href=POLAR_LINK+'?discount_code='+encodeURIComponent(o.code);buy.hidden=false;
+  codeP.textContent='Code '+o.code+' is applied at checkout. It works once and ends '+end.toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.';of.hidden=false}
+ function getCode(){var saved=null;try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+  if(saved&&saved.code&&saved.ends_at){if(new Date(saved.ends_at)>new Date()){show(saved);ph('offer_code',{ok:true,reused:true});return}plain();ph('offer_code',{ok:false,why:'ended'});return}
+  fetch(window.__offerUrl||OFFER_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,page:location.pathname})}).then(function(r){return r.json()}).then(function(o){
+   if(o&&o.code&&o.ends_at&&new Date(o.ends_at)>new Date()){try{localStorage.setItem(LS,JSON.stringify({code:o.code,ends_at:o.ends_at}))}catch(e){}show(o);ph('offer_code',{ok:true,reused:!!o.reused})}else{plain();ph('offer_code',{ok:false,why:(o&&o.error)||'bad'})}
+  }).catch(function(){plain();ph('offer_code',{ok:false,why:'network'})})}
+ var chips=steps.ask.querySelector('.f-chips');chips.addEventListener('click',function(e){var c=e.target.closest('.f-chip');if(!c)return;var r=c.getAttribute('data-r');
+  [].forEach.call(chips.children,function(x){x.setAttribute('aria-checked',x===c?'true':'false')});ph('offer_resolve',{plugin:PLUGIN,resolve:r});
+  if(r==='studio'){step('studio');var v=document.getElementById('ffofferv');if(CLIP){v.setAttribute('data-src',CLIP);soundBtn(document.getElementById('ffoffertap'),v);document.getElementById('ffoffertap').hidden=false}playV(v);getCode()}else step('free')});
+ /* the two offer forms: same identify + labs_email_captured as the other forms, with the offer's own properties */
+ function oform(f,okId,extra){var inp=f.querySelector('.f-email'),err=f.querySelector('.f-err'),btn=f.querySelector('[type=submit]');inp.addEventListener('input',function(){inp.classList.remove('bad')});
+  f.addEventListener('submit',function(e){e.preventDefault();var a=inp.value.trim().toLowerCase();
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)){inp.classList.add('bad');err.textContent='Check that email address.';err.hidden=false;return}err.hidden=true;
+   var P=window.posthog;if(!(P&&P.__loaded&&P.capture)){err.textContent="That didn't go through. Try again in a moment.";err.hidden=false;return}btn.disabled=true;
+   var x=extra(),props={email:a,labs_plugin:PLUGIN,labs_plugin_name:PNAME,labs_screen:f.getAttribute('data-screen'),labs_device:DEVICE,labs_resolve:x.resolve};if(x.list==='standalone')props.standalone_list=true;
+   try{if(P.get_property&&P.get_property('$user_state')==='identified'){P.setPersonProperties(props,{labs_first_plugin:PLUGIN,labs_signup_at:new Date().toISOString()})}else{P.identify('sl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),props,{labs_first_plugin:PLUGIN,labs_signup_at:new Date().toISOString()})}
+    var ev={email:a,plugin:PLUGIN,plugin_name:PNAME,resolve:x.resolve,screen:f.getAttribute('data-screen'),device:DEVICE,page:location.pathname,src:q.get('utm_source')||'',list:x.list};if(x.code){ev.offer_code=x.code;ev.offer_ends_at=x.ends_at}
+    P.capture('labs_email_captured',ex(ev))}catch(z){}
+   tagVisit();f.hidden=true;document.getElementById(okId).hidden=false})}
+ oform(of,'ffoemailok',function(){return {resolve:'studio',list:'offer',code:offer&&offer.code,ends_at:offer&&offer.ends_at}});
+ oform(document.getElementById('ffofree'),'ffofreeok',function(){return {resolve:'free',list:'standalone'}});
+})()}
 /* Visits from the delivery email: count the open, join the visit to the person who signed up */
 if(q.get('utm_campaign')==='labs-email'){ph('labs_email_link_open',{plugin:PLUGIN,device:DEVICE,email_n:q.get('utm_content')||''});tagVisit();
  var slq=q.get('sl');if(slq&&/^sl_[a-z0-9]{6,20}$/.test(slq)){var tries=0;(function link(){var P=window.posthog;if(P&&P.__loaded){try{if(P.get_distinct_id()!==slq)P.identify(slq)}catch(x){}}else if(tries++<40)setTimeout(link,250)})()}}
