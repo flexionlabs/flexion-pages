@@ -189,7 +189,7 @@ var page=(location.pathname.replace(/\//g,'')||'home').toLowerCase(),q=new URLSe
 try{rid=sessionStorage.getItem('ssrid')}catch(e){}
 if(!rid){rid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{sessionStorage.setItem('ssrid',rid)}catch(e){}}
 function tag(a){try{var u=new URL(a.href);if(u.hostname!=='buy.polar.sh')return;
-u.searchParams.set('utm_source',q.get('utm_source')||'site');u.searchParams.set('utm_medium',q.get('utm_medium')||'landing');u.searchParams.set('utm_campaign',page);u.searchParams.set('utm_content',a.getAttribute('data-track')||'other');
+u.searchParams.set('utm_source',q.get('utm_source')||'site');u.searchParams.set('utm_medium',q.get('utm_medium')||'landing');u.searchParams.set('utm_campaign',q.get('utm_campaign')||page);u.searchParams.set('utm_content',page+'.'+(a.getAttribute('data-track')||'other')+(q.get('utm_content')?'.'+q.get('utm_content'):''));
 if(q.get('utm_term'))u.searchParams.set('utm_term',q.get('utm_term'));u.searchParams.set('reference_id',rid);a.href=u.toString()}catch(e){}}
 function on(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="buy.polar.sh"]');if(a)tag(a)}
 document.addEventListener('pointerdown',on,true);document.addEventListener('click',on,true);document.addEventListener('keydown',function(e){if(e.key==='Enter')on(e)},true);
