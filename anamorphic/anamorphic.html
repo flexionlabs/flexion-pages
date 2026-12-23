@@ -35,7 +35,7 @@
 <p class="f-small">Free. Works in free DaVinci Resolve and Studio, on Mac and Windows.</p>
 <div class="f-under" id="ffunder">
 <p>Got the look? Now make it sound right.</p>
-<a class="f-btn f-line" id="ffunderbtn" data-track="under_download" data-ff="buy_under" data-phone="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=under_download" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">Get Sound Shaper, $30</a>
+<a class="f-btn f-line" id="ffunderbtn" data-track="under_download" data-ff="see_shaper_under" data-phone="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=under_download" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=under_download">See Sound Shaper</a>
 </div>
 <p class="f-follow">I post free tools like this on Instagram first. <a id="fffollow" data-ff="follow" href="https://www.instagram.com/bmtog/" target="_blank" rel="noopener">Follow @bmtog</a></p>
 <div class="f-after" id="ffnext" hidden>
@@ -58,8 +58,8 @@
 <div class="f-shape-txt">
 <h3>The lens fixes the look. Sound sells it.</h3>
 <p>Sound Shaper makes any sound match the shot, right inside Resolve Studio.</p>
-<a class="f-btn" data-track="ff-after-30" data-ff="buy_after" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">Get Sound Shaper, $30</a>
-<p class="f-small">One-time · Mac &amp; Windows · 14-day refund</p>
+<a class="f-btn" data-track="ff-after-30" data-ff="see_shaper_after" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=after-30">See Sound Shaper</a>
+<p class="f-small">$30 one-time · Mac &amp; Windows · 14-day refund</p>
 </div>
 </div>
 </div>
@@ -84,10 +84,10 @@
 <h2>Shape how a clip sounds with one drag.</h2>
 <p>Sound Shaper is my plugin for DaVinci Resolve Studio. Drag the bead on the sand: up for far away, down for up close, left for muffled, right for crisp. Footsteps and songs that end on your cut are one click each.</p>
 <div class="ss-btns">
-<a class="f-btn" data-track="ff-30" href="https://buy.polar.sh/polar_cl_kq4C2uhh6LWJs6uPw1uUNB1nFWDtibhVMBZys3NEfLT">Get Sound Shaper, $30</a>
+<a class="f-btn" data-track="ff-30" data-ff="see_shaper_30" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=ff-30">See Sound Shaper</a>
 <a class="f-btn f-line" data-ff="see_shaper" href="/shaper?utm_source=site&amp;utm_medium=freebie&amp;utm_campaign=anamorphic&amp;utm_content=see">Watch the demo</a>
 </div>
-<p class="f-small">One-time. Mac and Windows, 2 computers, free updates, 14-day refund.</p>
+<p class="f-small">$30, one-time. Mac and Windows, 2 computers, free updates, 14-day refund.</p>
 </div>
 <div class="ss-pad">
 <canvas id="ffpad" aria-label="Try the sand pad: drag the bead. Up is far away, down is up close, left is muffled, right is crisp."></canvas>
@@ -253,7 +253,7 @@ var TP={};(function(){var t=matchMedia('(hover:none) and (pointer:coarse)').matc
  if(!t)try{var r=sessionStorage.getItem('ssrid');if(!r){r='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}r=r.replace(/~o[ab](?=~|$)/g,'')+'~o'+a;sessionStorage.setItem('ssrid',r)}catch(e){}})();
 function ex(p){for(var k in TP)p[k]=TP[k];return p}
 function ph(ev,p){try{p=ex(p||{});p.page=location.pathname;p.src=q.get('utm_source')||'';p.term=q.get('utm_term')||'';window.posthog&&posthog.capture(ev,p)}catch(e){}}
-/* Sound Shaper button under Download (2026-12-21): checkout on computers, the /shaper demo on phones */
+/* Sound Shaper button under Download (2026-12-21): goes to /shaper on every device since 2026-12-23 */
 (function(){var b=document.getElementById('ffunderbtn');if(b&&matchMedia('(hover:none) and (pointer:coarse)').matches){b.href=b.getAttribute('data-phone');b.setAttribute('data-ff','see_shaper_under')}})();
 ph('anamorphic_view');
 var PLUGIN='anamorphic',PNAME='Anamorphic Lens',PRE='anamorphic';
